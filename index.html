@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal Day 💖</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background: radial-gradient(circle at top, #3b0a45 0%, #140016 45%, #0b000f 100%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#ffd6e8;
+  font-family:'Poppins',sans-serif;
+}
+
+/* Card */
+.container{
+  width:100%;
+  max-width:400px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:22px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,77,141,0.25);
+  animation:slideIn 0.6s ease;
+}
+
+/* Fancy title */
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:30px;
+  margin-bottom:10px;
+  color:#ffb6d5;
+  animation:glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 8px #ff4d8d; }
+  to{ text-shadow:0 0 22px #ff2f7a; }
+}
+
+/* Text */
+p{
+  font-size:15px;
+  line-height:1.7;
+  margin-bottom:15px;
+  color:#ffe3ef;
+}
+
+/* Button */
+.btn{
+  background:linear-gradient(135deg,#ff4d8d,#ff2f7a);
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,77,141,0.6);
+  transition:0.3s;
+}
+.btn:hover{transform:scale(1.05);}
+
+/* Image */
+.photo{
+  width:100%;
+  border-radius:18px;
+  margin:15px 0;
+  box-shadow:0 0 30px rgba(255,105,180,0.45);
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-10px;
+  font-size:18px;
+  color:rgba(255,100,150,0.7);
+  animation:float 6s linear;
+}
+
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <h1 id="title"></h1>
+  <div id="extra"></div>
+  <p id="text"></p>
+  <button class="btn" onclick="next()" id="btn"></button>
+</div>
+
+<script>
+const pages=[
+  {
+    title:"Heyy!! Madam Jii💖",
+    text:"Made something special for you 🫶✨<br>Hope you will love it 💕🥹",
+    btn:"Open My Heart ❤️"
+  },
+  {
+    title:"Letter For You✨",
+    text:"My Dear Madam Jii❤️🥹<br><br>You are my life 💕 I just can’t live without you. You are the most important person in my world ❤️ I can’t stop thinking about you 🫶 From morning till night, it’s always you 💖<br><br>When I see you, my heart melts like ice cream 🫣💕 I know I’m shy, but I want to spend my whole life with you 🥹 Holding your hand, walking through every phase together 🫶<br><br>I Love You Forever ❤️✨",
+    btn:"Next 💕"
+  },
+  {
+    title:"My Princess ✨👑",
+    text:"I am always there for you 🎀🫶 Never think I’ll leave you — you’re mine 💖<br><br>Tell me everything… ‘pta hai aaj kya huaa?’ 🥹 I’m always ready to listen ❤️<br><br>I want to hug you tight and promise that I’ll never leave you 💓 Forever yours 🫶✨",
+    btn:"Next 💖"
+  },
+  {
+    title:"Love You Forever 💕🥹",
+    text:"Now you are stuck with me forever 🫶🥰<br><br>— Tanii💞Arth",
+    btn:"",
+    image:"photo.jpg/jpeg"
+  }
+];
+
+let index=0;
+
+function render(){
+  const page=pages[index];
+  title.innerHTML=page.title;
+  text.innerHTML=page.text;
+  btn.innerText=page.btn;
+  btn.style.display=page.btn? "inline-block":"none";
+
+  extra.innerHTML="";
+  if(page.image){
+    extra.innerHTML=`<img src="${page.image}" class="photo">`;
+  }
+}
+
+function next(){
+  index++;
+  if(index>=pages.length){burst();return}
+  box.style.animation='none';
+  box.offsetHeight;
+  box.style.animation='slideIn 0.6s ease';
+  render();
+}
+
+/* Floating hearts */
+function heart(big=false){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML=big?['❤️','💖','💕','💗','🫶'][Math.floor(Math.random()*5)]:'❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(Math.random()*(big?40:20)+15)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(()=>heart(false),400);
+
+/* Final burst */
+function burst(){
+  for(let i=0;i<120;i++){
+    setTimeout(()=>heart(true),i*20);
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
